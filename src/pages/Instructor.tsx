@@ -4,7 +4,7 @@ import { External, Github, Globe, Linkedin, Medium } from '../components/Icons'
 const strengths = [
   { t: 'DevOps in production', d: 'Works on CI/CD and Jenkins agents on AWS EC2 at Sysco LABS.' },
   { t: 'Site reliability', d: 'SRE intern at Choreo Labs (formerly WSO2). Shipped two full-stack tools to production.' },
-  { t: 'Open source', d: 'Contributor to the Kubernetes Python client and Podman.' },
+  { t: 'Open source', d: 'Contributor to the Kubernetes Python client, Podman, sktime and Apache Camel.' },
   { t: 'Teaching', d: 'Teaching assistant for 2.5 years at the University of Peradeniya. Writes tech blogs on Medium.' },
 ]
 
@@ -27,7 +27,7 @@ export default function Instructor() {
           <h1>{author.name}</h1>
           <p className="author-role">{author.role}</p>
           <p className="lead">
-            First Class Computer Engineering graduate from the University of Peradeniya. I built this course the way I wish I had learned Linux: short, practical, and focused on what you actually type on a server.
+            First Class Computer Engineering graduate from the University of Peradeniya (GPA 3.971). I built this course the way I wish I had learned Linux: short, practical, and focused on what you actually type on a server.
           </p>
           <div className="author-links">
             {links.map((l) => (
