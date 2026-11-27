@@ -1235,7 +1235,7 @@ td strong {
 .dg {
   display: block;
   width: 100%;
-  min-width: 520px;
+  min-width: 560px;
   height: auto;
   font-family: var(--sans);
 }
@@ -1296,6 +1296,10 @@ td strong {
 
 .dg-small {
   font-size: 12px;
+}
+
+.dg-xs {
+  font-size: 11px;
 }
 
 .dg-big {
@@ -2013,7 +2017,7 @@ td strong {
 /* responsive */
 @media (max-width: 1000px) {
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .how-grid,
   .strengths {
@@ -2024,7 +2028,7 @@ td strong {
     grid-template-columns: repeat(2, 1fr);
   }
   .lesson {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .toc {
     display: none;
@@ -2110,5 +2114,74 @@ td strong {
   }
   .next-card svg {
     display: none;
+  }
+  .dg {
+    min-width: 0;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+  .figure-inner {
+    padding: 14px 10px;
+    overflow: visible;
+  }
+  .container {
+    width: calc(100% - 32px);
+  }
+  .lesson {
+    padding-top: 28px;
+  }
+  .lesson-section {
+    padding-top: 36px;
+  }
+  .lesson-section > h2 {
+    gap: 10px;
+  }
+  .line {
+    padding: 5px 14px;
+    font-size: 0.82rem;
+  }
+  .line-note {
+    font-size: 0.76rem;
+  }
+  .hero-term-body {
+    font-size: 0.78rem;
+    min-height: 250px;
+    padding: 16px;
+  }
+  .ht-block pre {
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .stats {
+    gap: 22px;
+  }
+  .hero-cta .btn {
+    flex: 1;
+  }
+  .qcard {
+    padding: 16px;
+  }
+  .answer .btn {
+    width: 100%;
+  }
+  .callout {
+    padding: 14px;
+  }
+  .author-photo::before {
+    inset: 12px -12px -12px 12px;
+  }
+  .author-photo {
+    max-width: 260px;
+    margin-bottom: 12px;
+  }
+  .basics-banner {
+    padding: 26px 22px;
+  }
+  .table-wrap table {
+    font-size: 0.85rem;
+  }
+  td,
+  th {
+    padding: 10px 12px;
   }
 }
