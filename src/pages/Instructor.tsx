@@ -2,7 +2,7 @@ import { author } from '../site'
 import { External, Github, Globe, Linkedin, Medium } from '../components/Icons'
 
 const strengths = [
-  { t: 'DevOps in production', d: 'Works on CI/CD and Jenkins agents on AWS EC2 at Sysco LABS.' },
+  { t: 'DevOps in production', d: 'Builds CI/CD pipelines and AWS cloud infrastructure at Sysco LABS, on a platform that takes apps from code to production. Jenkins, ECS Fargate, EC2, Terraform.' },
   { t: 'Site reliability', d: 'SRE intern at Choreo Labs (formerly WSO2). Shipped two full-stack tools to production.' },
   { t: 'Open source', d: 'Contributor to the Kubernetes Python client, Podman, sktime and Apache Camel.' },
   { t: 'Teaching', d: 'Teaching assistant for 2.5 years at the University of Peradeniya. Writes tech blogs on Medium.' },
