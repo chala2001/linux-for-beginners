@@ -1,0 +1,70 @@
+export interface CheatRow {
+  command: string
+  flag: string
+  meaning: string
+  example: string
+  lab: number
+}
+
+export const cheatsheet: CheatRow[] = [
+  { command: 'ls', flag: '-l', meaning: 'long format: permissions, owner, size, date', example: 'ls -l', lab: 1 },
+  { command: 'ls', flag: '-a', meaning: 'show hidden files too', example: 'ls -la', lab: 1 },
+  { command: 'ls', flag: '-h', meaning: 'human-readable sizes', example: 'ls -lh', lab: 1 },
+  { command: 'ls', flag: '-t', meaning: 'sort by time, newest first', example: 'ls -lt', lab: 1 },
+  { command: 'ls', flag: '-r', meaning: 'reverse the order', example: 'ls -ltr', lab: 1 },
+  { command: 'ls', flag: '-S', meaning: 'sort by size, largest first', example: 'ls -lhS', lab: 1 },
+  { command: 'head', flag: '-n N', meaning: 'first N lines', example: 'head -n 50 app.log', lab: 1 },
+  { command: 'tail', flag: '-n N', meaning: 'last N lines', example: 'tail -n 50 app.log', lab: 1 },
+  { command: 'tail', flag: '-f', meaning: 'follow new lines live', example: 'tail -f /var/log/syslog', lab: 1 },
+  { command: 'mkdir', flag: '-p', meaning: 'create parent folders, no error if it exists', example: 'mkdir -p /tmp/lab/app/logs', lab: 2 },
+  { command: 'cp', flag: '-r', meaning: 'copy folders (recursive)', example: 'cp -r app app_backup', lab: 2 },
+  { command: 'rm', flag: '-r', meaning: 'delete folders (recursive)', example: 'rm -r app_backup', lab: 2 },
+  { command: 'rm', flag: '-f', meaning: 'force, never ask. Dangerous', example: 'rm -rf /tmp/lab/old', lab: 2 },
+  { command: 'grep', flag: '-i', meaning: 'ignore case', example: 'grep -i error app.log', lab: 3 },
+  { command: 'grep', flag: '-n', meaning: 'show line numbers', example: 'grep -n ERROR app.log', lab: 3 },
+  { command: 'grep', flag: '-v', meaning: 'invert: lines that do NOT match', example: 'grep -v INFO app.log', lab: 3 },
+  { command: 'grep', flag: '-c', meaning: 'count matching lines', example: 'grep -c ERROR app.log', lab: 3 },
+  { command: 'grep', flag: '-w', meaning: 'whole word only', example: 'grep -w ok app.log', lab: 3 },
+  { command: 'grep', flag: '-r', meaning: 'search all files in a folder', example: 'grep -r error /tmp/lab', lab: 3 },
+  { command: 'grep', flag: '-l', meaning: 'list file names only', example: 'grep -rl localhost /etc', lab: 3 },
+  { command: 'grep', flag: '-E', meaning: 'extended regex: A or B', example: 'grep -E "ERROR|WARN" app.log', lab: 3 },
+  { command: 'grep', flag: '-A / -B / -C', meaning: 'lines after / before / around', example: 'grep -A 2 ERROR app.log', lab: 3 },
+  { command: 'find', flag: '-name', meaning: 'match name (case-sensitive)', example: 'find /etc -name "*.conf"', lab: 3 },
+  { command: 'find', flag: '-iname', meaning: 'match name, ignore case', example: 'find /tmp -iname "APP*"', lab: 3 },
+  { command: 'find', flag: '-type f / d', meaning: 'files only / folders only', example: 'find /var/log -type f', lab: 3 },
+  { command: 'find', flag: '-mtime -N', meaning: 'changed in the last N days', example: 'find /var/log -mtime -1', lab: 3 },
+  { command: 'find', flag: '-size +N', meaning: 'bigger than N', example: 'find / -size +100M 2>/dev/null', lab: 3 },
+  { command: 'find', flag: '-exec', meaning: 'run a command on each result', example: 'find . -name "*.log" -exec ls -lh {} \\;', lab: 3 },
+  { command: 'chmod', flag: '+x', meaning: 'make executable', example: 'chmod +x deploy.sh', lab: 4 },
+  { command: 'chmod', flag: '755 / 644 / 600', meaning: 'set permissions with numbers', example: 'chmod 600 key.pem', lab: 4 },
+  { command: 'chmod', flag: '-R', meaning: 'recursive', example: 'chmod -R 755 /tmp/lab/app', lab: 4 },
+  { command: 'chown', flag: 'user:group', meaning: 'change owner and group', example: 'chown ubuntu:ubuntu app.sh', lab: 4 },
+  { command: 'chown', flag: '-R', meaning: 'recursive', example: 'chown -R ubuntu:ubuntu /opt/app', lab: 4 },
+  { command: 'df', flag: '-h', meaning: 'disk space, human-readable', example: 'df -h', lab: 5 },
+  { command: 'du', flag: '-sh', meaning: 'total size of one folder', example: 'du -sh /var/log', lab: 5 },
+  { command: 'free', flag: '-h', meaning: 'memory, human-readable', example: 'free -h', lab: 5 },
+  { command: 'ps', flag: 'aux', meaning: 'all processes, all users', example: 'ps aux | grep nginx', lab: 5 },
+  { command: 'kill', flag: '(none) / -15', meaning: 'SIGTERM: ask nicely to stop', example: 'kill 4321', lab: 5 },
+  { command: 'kill', flag: '-9', meaning: 'SIGKILL: force stop now', example: 'kill -9 4321', lab: 5 },
+  { command: 'journalctl', flag: '-u / -n / -f', meaning: 'service / last N lines / follow', example: 'journalctl -u nginx -n 50', lab: 5 },
+  { command: 'ss', flag: '-tulnp', meaning: 'open ports: TCP, UDP, listening, numeric, process', example: 'ss -tulnp | grep :80', lab: 5 },
+  { command: 'sort', flag: '-h', meaning: 'sort human sizes (K, M, G)', example: 'du -sh /var/* | sort -h', lab: 5 },
+  { command: 'export', flag: 'VAR=value', meaning: 'make a variable visible to child processes', example: 'export APP_ENV=prod', lab: 6 },
+  { command: 'source', flag: 'file', meaning: 'reload a file in this shell', example: 'source ~/.bashrc', lab: 6 },
+  { command: 'crontab', flag: '-l', meaning: 'list your cron jobs', example: 'crontab -l', lab: 6 },
+  { command: 'crontab', flag: '-e', meaning: 'edit your cron jobs', example: 'crontab -e', lab: 6 },
+  { command: 'crontab', flag: '-r', meaning: 'REMOVE ALL jobs. Careful', example: 'crontab -r', lab: 6 },
+]
+
+export const symbols = [
+  { s: '>', m: 'write to a file (overwrite)' },
+  { s: '>>', m: 'append to a file' },
+  { s: '|', m: 'pipe output into the next command' },
+  { s: '&&', m: 'run the next command only if this one worked' },
+  { s: '&', m: 'run in the background' },
+  { s: '2>/dev/null', m: 'hide error messages' },
+  { s: '2>&1', m: 'send errors to the same place as output' },
+  { s: '~', m: 'your home folder' },
+  { s: '.  / ..', m: 'this folder / the parent folder' },
+  { s: '*', m: 'wildcard: any characters' },
+]
