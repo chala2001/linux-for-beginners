@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { labs } from '../data/labs'
 import LabCard from '../components/LabCard'
+import ExamCard from '../components/ExamCard'
 import { PlaygroundList } from '../components/PracticeCard'
 import { Arrow, Bulb, Eye, Target, Terminal } from '../components/Icons'
 import { author } from '../site'
@@ -125,13 +126,14 @@ export default function Home() {
       <section className="container block" id="labs">
         <div className="section-head">
           <span className="eyebrow">The course</span>
-          <h2>Six labs. One real DevOps skill set.</h2>
+          <h2>Six labs and a final exam.</h2>
         </div>
         <div className="lab-grid">
           {labs.map((l) => (
             <LabCard key={l.id} lab={l} />
           ))}
         </div>
+        <ExamCard />
       </section>
 
       <section className="container block">

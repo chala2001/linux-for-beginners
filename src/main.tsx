@@ -13,6 +13,7 @@ import LabPage from './pages/LabPage'
 import Cheatsheet from './pages/Cheatsheet'
 import Instructor from './pages/Instructor'
 import NotFound from './pages/NotFound'
+import Exam from './pages/Exam'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -23,6 +24,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="basics" element={<Basics />} />
           <Route path="labs" element={<Labs />} />
           <Route path="labs/:slug" element={<LabPage />} />
+          <Route path="exam" element={<Exam />} />
           <Route path="cheatsheet" element={<Cheatsheet />} />
           <Route path="instructor" element={<Instructor />} />
           <Route path="*" element={<NotFound />} />

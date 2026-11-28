@@ -1,14 +1,14 @@
 import { playgrounds } from '../site'
 import { External, Terminal } from './Icons'
 
-export function PracticeBanner({ compact = false }: { compact?: boolean }) {
+export function PracticeBanner({ compact = false, folder = '/tmp/lab' }: { compact?: boolean; folder?: string }) {
   const main = playgrounds[0]
   return (
     <div className={`practice ${compact ? 'compact' : ''}`}>
       <div className="practice-icon"><Terminal /></div>
       <div className="practice-text">
         <strong>Practise in a real Linux terminal</strong>
-        <span>Free Ubuntu VM with root access in your browser. No install. Work inside <code className="ic">/tmp/lab</code>.</span>
+        <span>Free Ubuntu VM with root access in your browser. No install. Work inside <code className="ic">{folder}</code>.</span>
       </div>
       <a className="btn btn-primary" href={main.url} target="_blank" rel="noreferrer">
         Launch Ubuntu <External width={15} height={15} />

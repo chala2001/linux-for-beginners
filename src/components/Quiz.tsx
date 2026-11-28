@@ -9,7 +9,7 @@ function answerOf(q: Question) {
   return q.type === 'mcq' ? q.options[q.answer] : q.accept[0]
 }
 
-function QuestionCard({ q, id, index }: { q: Question; id: string; index: number }) {
+export function QuestionCard({ q, id, index, revealAfter = 3 }: { q: Question; id: string; index: number; revealAfter?: number }) {
   const { progress, setQuiz } = useProgress()
   const [value, setValue] = useState('')
   const [picked, setPicked] = useState<number | null>(null)
@@ -134,7 +134,7 @@ function QuestionCard({ q, id, index }: { q: Question; id: string; index: number
           </span>
         </div>
       )}
-      {!done && tries >= 3 && (
+      {!done && tries >= revealAfter && (
         <div className="reveal">
           {reveal ? (
             <div className="feedback hint">

@@ -1,4 +1,5 @@
 import { labs } from '../data/labs'
+import ExamCard from '../components/ExamCard'
 import LabCard from '../components/LabCard'
 import { PracticeBanner } from '../components/PracticeCard'
 import { useProgress } from '../lib/progress'
@@ -6,7 +7,7 @@ import { useProgress } from '../lib/progress'
 export default function Labs() {
   const { progress, reset } = useProgress()
   const total = labs.reduce((n, l) => n + l.quiz.length, 0)
-  const solved = Object.values(progress.quiz).filter(Boolean).length
+  const solved = Object.entries(progress.quiz).filter(([k, v]) => v && !k.startsWith('exam')).length
   const done = labs.filter((l) => progress.done[l.id]).length
   return (
     <div className="container page">
@@ -30,6 +31,7 @@ export default function Labs() {
           <LabCard key={l.id} lab={l} />
         ))}
       </div>
+      <ExamCard />
       <PracticeBanner />
     </div>
   )

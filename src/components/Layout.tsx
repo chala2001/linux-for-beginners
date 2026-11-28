@@ -6,6 +6,7 @@ import { External, Github, Linkedin, Medium, Menu, Terminal, X } from './Icons'
 const nav = [
   { to: '/basics', label: 'Basics' },
   { to: '/labs', label: 'Labs' },
+  { to: '/exam', label: 'Final exam' },
   { to: '/cheatsheet', label: 'Cheat sheet' },
   { to: '/instructor', label: 'Instructor' },
 ]

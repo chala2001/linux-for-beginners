@@ -143,9 +143,9 @@ export default function LabPage() {
               <strong>{next.title}</strong>
             </Link>
           ) : (
-            <Link to="/cheatsheet" className="pager-link right">
+            <Link to="/exam" className="pager-link right">
               <span className="muted small">Next <Arrow width={14} height={14} /></span>
-              <strong>Flag cheat sheet</strong>
+              <strong>Final exam</strong>
             </Link>
           )}
         </nav>
