@@ -47,7 +47,7 @@ export default function LabPage() {
   const done = !!progress.done[lab.id]
 
   return (
-    <div className="container lesson">
+    <div className="container lesson" key={lab.slug}>
       <Toc
         items={toc}
         extra={

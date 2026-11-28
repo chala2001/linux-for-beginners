@@ -166,7 +166,7 @@ export default function Quiz({ questions, labId }: { questions: Question[]; labI
         </span>
       </div>
       {questions.map((q, i) => (
-        <QuestionCard key={i} q={q} id={`${labId}-${i}`} index={i} />
+        <QuestionCard key={`${labId}-${i}`} q={q} id={`${labId}-${i}`} index={i} />
       ))}
     </div>
   )
